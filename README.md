@@ -58,7 +58,7 @@ const out = c.write(dog);
 
 `@c.field` checks the property type against the field: `@c.field(c.u64()) id!: number` is a compile error, because u64 decodes to `bigint`.
 
-For guides, the API reference, the changelog and more examples, see the [documentation](https://craftycodie.github.io/cstruct/).
+For guides, the API reference and more examples, see the [documentation](https://craftycodie.github.io/cstruct/).
 
 ## Install
 

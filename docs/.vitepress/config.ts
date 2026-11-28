@@ -38,7 +38,6 @@ export default defineConfig({
     nav: [
       { text: "Guide", link: "/guide/quick-start" },
       { text: "API", link: "/guide/api" },
-      { text: "Changelog", link: "/changelog" },
       {
         text: "npm",
         link: "https://www.npmjs.com/package/@craftycodie/cstruct",
@@ -99,7 +98,6 @@ export default defineConfig({
         items: [
           { text: "API reference", link: "/guide/api" },
           { text: "Performance", link: "/guide/performance" },
-          { text: "Changelog", link: "/changelog" },
         ],
       },
     ],
