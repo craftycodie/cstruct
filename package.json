@@ -4,12 +4,17 @@
   "description": "Schema-first binary struct layouts for TypeScript (packed read/write with c.struct and @c.class)",
   "type": "module",
   "main": "./dist-cjs/index.js",
-  "types": "./dist/index.d.ts",
+  "types": "./dist-cjs/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist-cjs/index.js",
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist-cjs/index.d.ts",
+        "default": "./dist-cjs/index.js"
+      },
       "default": "./dist/index.js"
     }
   },
@@ -26,7 +31,8 @@
     "docs:preview": "vitepress preview docs",
     "fix": "ultracite fix",
     "test": "vitest run",
-    "validate": "npm run check && npm run test && npm run typecheck && npm run docs:build",
+    "lint:package": "publint --strict && attw --pack .",
+    "validate": "npm run check && npm run test && npm run typecheck && npm run lint:package && npm run docs:build",
     "release": "node scripts/release.mjs",
     "prepack": "npm run build"
   },
@@ -53,8 +59,10 @@
     "access": "public"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "2.4.15",
     "@types/node": "^25.9.1",
+    "publint": "^0.3.25",
     "typescript": "^5",
     "ultracite": "7.7.0",
     "vitepress": "^1.6.4",

@@ -6,15 +6,15 @@ import {
   type Parent,
   readWith,
   writeWith,
-} from "./engine/codec";
+} from "./engine/codec.js";
 import {
   type CClassField,
   type FieldOptions,
   type FieldType,
   unwrapFieldType,
-} from "./field";
-import { alignOf, CFieldType, type Endian } from "./field-type";
-import type { infer as Infer } from "./struct";
+} from "./field.js";
+import { alignOf, CFieldType, type Endian } from "./field-type.js";
+import type { infer as Infer } from "./struct.js";
 
 /** A `c.match` arm: a schema or field type, or `c.class(Ctor)`. */
 export type MatchArm = FieldType | CClassField<any, any, any>;

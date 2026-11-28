@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { c } from "./index";
+import { c } from "./index.js";
 
 // --- overlapping union (c.Union) ---
 

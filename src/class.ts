@@ -1,4 +1,4 @@
-import { CArray, isCArray } from "./array";
+import { CArray, isCArray } from "./array.js";
 import {
   CAnnotatedField,
   CClassField,
@@ -7,11 +7,11 @@ import {
   isCClassField,
   isCStructField,
   type StructFieldValue,
-} from "./field";
-import { isCPadding } from "./field-types";
-import type { StructOptions } from "./options";
-import type { output, Struct } from "./struct";
-import type { Tuple } from "./utils";
+} from "./field.js";
+import { isCPadding } from "./field-types/index.js";
+import type { StructOptions } from "./options.js";
+import type { output, Struct } from "./struct.js";
+import type { Tuple } from "./utils.js";
 
 const CCLASS_LAYOUT = Symbol.for("cstruct.class.layout");
 

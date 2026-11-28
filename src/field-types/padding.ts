@@ -1,6 +1,6 @@
-import { COMPILE, type Codec, type CompileEnv } from "../engine/codec";
-import type { FieldOptions } from "../field";
-import { CFieldType, type Endian } from "../field-type";
+import { COMPILE, type Codec, type CompileEnv } from "../engine/codec.js";
+import type { FieldOptions } from "../field.js";
+import { CFieldType, type Endian } from "../field-type.js";
 
 /** Explicit padding bytes in a struct layout. Omitted from inferred TypeScript types. */
 export class CPadding<const O extends FieldOptions = {}> extends CFieldType<

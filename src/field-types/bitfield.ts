@@ -6,11 +6,11 @@ import {
   NO_PARENT,
   readWith,
   writeWith,
-} from "../engine/codec";
-import type { FieldOptions } from "../field";
-import { CFieldType, type Endian } from "../field-type";
-import { CBigint } from "./bigint";
-import { type CNumeric, isSignedNumeric, numericCodec } from "./numeric";
+} from "../engine/codec.js";
+import type { FieldOptions } from "../field.js";
+import { CFieldType, type Endian } from "../field-type.js";
+import { CBigint } from "./bigint.js";
+import { type CNumeric, isSignedNumeric, numericCodec } from "./numeric.js";
 
 /** Sign-extend the low `bits` bits of `value` (for signed storage types). */
 function toSigned(value: number, bits: number): number {

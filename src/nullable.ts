@@ -6,19 +6,19 @@ import {
   NO_PARENT,
   readWith,
   writeWith,
-} from "./engine/codec";
-import { createCtx } from "./engine/ctx";
+} from "./engine/codec.js";
+import { createCtx } from "./engine/ctx.js";
 import {
   type FieldOptions,
   type FieldType,
   getFieldOptions,
   type StructFieldValue,
   unwrapFieldType,
-} from "./field";
-import { alignOf, CFieldType, type Endian } from "./field-type";
-import { CBigint } from "./field-types/bigint";
-import { CNumber } from "./field-types/number";
-import type { output } from "./struct";
+} from "./field.js";
+import { alignOf, CFieldType, type Endian } from "./field-type.js";
+import { CBigint } from "./field-types/bigint.js";
+import { CNumber } from "./field-types/number.js";
+import type { output } from "./struct.js";
 
 /** The integer an enum, bitfield or bit-field type stores its value in. */
 function storageOf(type: FieldType): FieldType | undefined {

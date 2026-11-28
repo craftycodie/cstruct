@@ -5,10 +5,10 @@ import {
   expected,
   readWith,
   writeWith,
-} from "../engine/codec";
-import { type BytesLike, toBytes } from "../engine/ctx";
-import type { FieldOptions } from "../field";
-import { CFieldType, type Endian } from "../field-type";
+} from "../engine/codec.js";
+import { type BytesLike, toBytes } from "../engine/ctx.js";
+import type { FieldOptions } from "../field.js";
+import { CFieldType, type Endian } from "../field-type.js";
 
 function isBytesLike(value: unknown): value is BytesLike {
   return ArrayBuffer.isView(value) || value instanceof ArrayBuffer;

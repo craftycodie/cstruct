@@ -1,6 +1,9 @@
-import { CArray } from "./array";
-import type { FieldOptions as IFieldOptions, StructFieldValue } from "./field";
-import type { Endian as EndianType } from "./field-type";
+import { CArray } from "./array.js";
+import type {
+  FieldOptions as IFieldOptions,
+  StructFieldValue,
+} from "./field.js";
+import type { Endian as EndianType } from "./field-type.js";
 import {
   type BitfieldFlags,
   i64 as bigintI64,
@@ -28,14 +31,14 @@ import {
   pad as padField,
   type StringEncoding,
   Time64 as time64Field,
-} from "./field-types";
-import type { Struct } from "./struct";
+} from "./field-types/index.js";
+import type { Struct } from "./struct.js";
 import {
   CUnion,
   discriminatedUnion as discriminatedUnionField,
   arm as unionArm,
   when as unionWhen,
-} from "./unions";
+} from "./unions.js";
 
 export const endian = {
   little: "little" satisfies EndianType,
@@ -139,12 +142,12 @@ export const Enum = enumField;
 export const Union = union;
 
 export function discriminatedUnion<
-  const Arms extends readonly import("./unions").UnionArmInput[],
+  const Arms extends readonly import("./unions.js").UnionArmInput[],
 >(options: { size: number }, ...arms: Arms) {
   return discriminatedUnionField(options, ...arms);
 }
 
-export { match } from "./match";
+export { match } from "./match.js";
 
 export const arm = unionArm;
 export const when = unionWhen;

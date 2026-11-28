@@ -1,18 +1,18 @@
-import { isCArray } from "./array";
-import type { Chainable } from "./chain";
-import { COMPILE, type CompileEnv, envFor, ownCodec } from "./engine/codec";
-import { type BytesLike, checkRange, createCtx } from "./engine/ctx";
-import { compileStruct, type StructPlan } from "./engine/plan";
-import { runWrite } from "./engine/run";
-import { asCStructError } from "./errors";
+import { isCArray } from "./array.js";
+import type { Chainable } from "./chain.js";
+import { COMPILE, type CompileEnv, envFor, ownCodec } from "./engine/codec.js";
+import { type BytesLike, checkRange, createCtx } from "./engine/ctx.js";
+import { compileStruct, type StructPlan } from "./engine/plan.js";
+import { runWrite } from "./engine/run.js";
+import { asCStructError } from "./errors.js";
 import {
   type CClassField,
   CStructField,
   type FieldType,
   type FieldOptions as IFieldOptions,
   type StructFieldValue,
-} from "./field";
-import type { Endian as EndianType } from "./field-type";
+} from "./field.js";
+import type { Endian as EndianType } from "./field-type.js";
 import type {
   BigintTypeToTS,
   CBigint,
@@ -20,24 +20,28 @@ import type {
   CNumber,
   CPadding,
   NumberTypeToTS,
-} from "./field-types";
-import type { CMagicNumber } from "./field-types/magic-number";
-import type { CMagicString } from "./field-types/magic-string";
-import { isCPadding } from "./field-types/padding";
-import { computeLayout, type Layout } from "./layout";
-import type { CMatch } from "./match";
-import type { OptionalInput } from "./modifiers";
-import { checkAsserts } from "./modifiers";
+} from "./field-types/index.js";
+import type { CMagicNumber } from "./field-types/magic-number.js";
+import type { CMagicString } from "./field-types/magic-string.js";
+import { isCPadding } from "./field-types/padding.js";
+import { computeLayout, type Layout } from "./layout.js";
+import type { CMatch } from "./match.js";
+import type { OptionalInput } from "./modifiers.js";
+import { checkAsserts } from "./modifiers.js";
 import {
   type ReadOptions,
   resolveRead,
   resolveWrite,
   type StructOptions,
   type WriteOptions,
-} from "./options";
-import type { CDiscriminatedUnion, UnionOfArms } from "./unions";
-import type { FlattenIntersection, Tuple, UnionToIntersection } from "./utils";
-import { zeroFields } from "./zero";
+} from "./options.js";
+import type { CDiscriminatedUnion, UnionOfArms } from "./unions.js";
+import type {
+  FlattenIntersection,
+  Tuple,
+  UnionToIntersection,
+} from "./utils.js";
+import { zeroFields } from "./zero.js";
 
 export type StructFields = Record<string, StructFieldValue>;
 
@@ -473,7 +477,7 @@ type InferType<T> =
                 readonly __cdiscriminatedUnion: true;
                 readonly arms: infer Arms;
               }
-            ? Arms extends readonly import("./unions").UnionArmInput[]
+            ? Arms extends readonly import("./unions.js").UnionArmInput[]
               ? UnionOfArms<Arms> | null
               : never
             : T extends FieldType
@@ -481,8 +485,9 @@ type InferType<T> =
               : never
         : NestedStructSchema<T>;
 
-export type UnionOf<Arms extends readonly import("./unions").UnionArmInput[]> =
-  UnionOfArms<Arms>;
+export type UnionOf<
+  Arms extends readonly import("./unions.js").UnionArmInput[],
+> = UnionOfArms<Arms>;
 
 /** Decoded type of a schema or field: what `c.read` returns. */
 export type infer<T> = InferType<T>;

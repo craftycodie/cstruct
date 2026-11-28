@@ -5,14 +5,14 @@ import {
   compileType,
   readWith,
   writeWith,
-} from "./engine/codec";
+} from "./engine/codec.js";
 import {
   type FieldOptions,
   getFieldOptions,
   type StructFieldValue,
   unwrapFieldType,
-} from "./field";
-import { alignOf, CFieldType, type Endian } from "./field-type";
+} from "./field.js";
+import { alignOf, CFieldType, type Endian } from "./field-type.js";
 
 /**
  * A field stored as `inner` but exposed as `Out`, e.g. fixed-point numbers:

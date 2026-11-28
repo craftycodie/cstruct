@@ -5,9 +5,9 @@ import {
   expectBigint,
   readWith,
   writeWith,
-} from "../engine/codec";
-import type { FieldOptions } from "../field";
-import { CFieldType, type Endian } from "../field-type";
+} from "../engine/codec.js";
+import type { FieldOptions } from "../field.js";
+import { CFieldType, type Endian } from "../field-type.js";
 
 export type BigintKind = "u64" | "i64";
 

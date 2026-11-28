@@ -1,6 +1,6 @@
-import { type CFieldType, type Endian, isCFieldType } from "../field-type";
-import { applyModifiers } from "../modifiers";
-import { type BytesLike, type Ctx, checkRange, createCtx } from "./ctx";
+import { type CFieldType, type Endian, isCFieldType } from "../field-type.js";
+import { applyModifiers } from "../modifiers.js";
+import { type BytesLike, type Ctx, checkRange, createCtx } from "./ctx.js";
 
 /** The record being read or written around a field (used by discriminated unions). */
 export type Parent = Record<string, any>;

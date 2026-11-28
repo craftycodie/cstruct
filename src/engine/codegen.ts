@@ -1,5 +1,5 @@
-import type { Codec, Parent } from "./codec";
-import type { Ctx } from "./ctx";
+import type { Codec, Parent } from "./codec.js";
+import type { Ctx } from "./ctx.js";
 
 export type StructReader = (ctx: Ctx, at: number) => Parent;
 

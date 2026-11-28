@@ -1,7 +1,7 @@
-import { asCStructError } from "../errors";
-import type { ResolvedWrite } from "../options";
-import { type Codec, NO_PARENT } from "./codec";
-import { type BytesLike, checkRange, createCtx } from "./ctx";
+import { asCStructError } from "../errors.js";
+import type { ResolvedWrite } from "../options.js";
+import { type Codec, NO_PARENT } from "./codec.js";
+import { type BytesLike, checkRange, createCtx } from "./ctx.js";
 
 /** Top-level read: bounds check once, wrap errors as CStructError. */
 export function runRead<T>(

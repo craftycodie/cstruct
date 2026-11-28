@@ -1,7 +1,7 @@
-import type { CArray } from "./array";
-import type { Chainable } from "./chain";
-import type { CFieldType, Endian } from "./field-type";
-import type { CDiscriminatedUnion } from "./unions";
+import type { CArray } from "./array.js";
+import type { Chainable } from "./chain.js";
+import type { CFieldType, Endian } from "./field-type.js";
+import type { CDiscriminatedUnion } from "./unions.js";
 
 export interface FieldOptions {
   /** Byte order for this field, overriding the struct and the call site. */
@@ -17,7 +17,7 @@ export interface StructFieldType {
   write(data: Record<string, unknown>, endian?: Endian): Uint8Array;
 }
 
-export type { UnionArmInput, UnionOfArms } from "./unions";
+export type { UnionArmInput, UnionOfArms } from "./unions.js";
 
 export type FieldType =
   | CFieldType<any, any>

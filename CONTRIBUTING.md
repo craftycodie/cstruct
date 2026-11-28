@@ -21,7 +21,8 @@ Use Node.js 22 (same as CI).
 | `npm run fix` | Auto-fix lint and format issues |
 | `npm run typecheck` | Type-check without emitting |
 | `npm run build` | Build ESM and CJS outputs |
-| `npm run validate` | Run check, test, typecheck, and docs build |
+| `npm run lint:package` | Check the packed package with publint and attw (builds first) |
+| `npm run validate` | Run check, test, typecheck, package lint, and docs build |
 
 Before opening a pull request, run `npm run validate` locally.
 
@@ -40,7 +41,7 @@ Tests live in `tests/` and may also sit next to source as `*.test.ts`. This libr
 1. Open an issue first for large changes so we can agree on direction.
 2. Branch from `main`.
 3. Keep changes focused; include tests when behavior changes.
-4. Open a PR against `main`. CI runs `npm run check`, `npm run build`, and `npm test`.
+4. Open a PR against `main`. CI runs `npm run check`, `npm run build`, `npm run lint:package`, and `npm test`.
 
 ## Issues
 

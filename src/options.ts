@@ -1,5 +1,5 @@
-import type { Endian } from "./field-type";
-import type { LayoutOptions } from "./layout";
+import type { Endian } from "./field-type.js";
+import type { LayoutOptions } from "./layout.js";
 
 export interface StructOptions extends LayoutOptions {
   /** Byte order for every field of this struct, overriding the call site. */

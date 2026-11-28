@@ -1,14 +1,14 @@
-import { CArray } from "./array";
-import type { Endian } from "./field-type";
+import { CArray } from "./array.js";
+import type { Endian } from "./field-type.js";
 import {
   type Assertion,
   type ModifierOptions,
   type OptionalInput,
   withOptions,
-} from "./modifiers";
-import { CNullable } from "./nullable";
-import type { input, output } from "./struct";
-import { CTransform } from "./transform";
+} from "./modifiers.js";
+import { CNullable } from "./nullable.js";
+import type { input, output } from "./struct.js";
+import { CTransform } from "./transform.js";
 
 /**
  * zod-style modifiers available on every field type, struct, array and

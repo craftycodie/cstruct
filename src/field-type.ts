@@ -1,5 +1,5 @@
-import type { Chainable } from "./chain";
-import type { FieldOptions } from "./field";
+import type { Chainable } from "./chain.js";
+import type { FieldOptions } from "./field.js";
 
 export type Endian = "little" | "big";
 

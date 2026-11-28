@@ -1,6 +1,6 @@
-import type { Codec, CompileEnv } from "../engine/codec";
-import { bigintCodec, CBigint } from "./bigint";
-import { type CNumber, numberCodec } from "./number";
+import type { Codec, CompileEnv } from "../engine/codec.js";
+import { bigintCodec, CBigint } from "./bigint.js";
+import { type CNumber, numberCodec } from "./number.js";
 
 export type CNumeric = CNumber | CBigint;
 

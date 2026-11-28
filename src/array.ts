@@ -1,18 +1,18 @@
-import type { Chainable } from "./chain";
+import type { Chainable } from "./chain.js";
 import {
   COMPILE,
   type Codec,
   type CompileEnv,
   compileType,
-} from "./engine/codec";
-import { ArrayCodec } from "./engine/plan";
+} from "./engine/codec.js";
+import { ArrayCodec } from "./engine/plan.js";
 import {
   type FieldOptions,
   type FieldType,
   type StructFieldValue,
   unwrapFieldType,
-} from "./field";
-import { alignOf } from "./field-type";
+} from "./field.js";
+import { alignOf } from "./field-type.js";
 
 // Chain methods (.array, .default, .transform, ...) are installed at startup by chain.ts.
 // biome-ignore-start lint/correctness/noUnusedVariables: type parameters must match the class they merge into

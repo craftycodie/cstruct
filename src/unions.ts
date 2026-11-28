@@ -1,4 +1,4 @@
-import type { Chainable } from "./chain";
+import type { Chainable } from "./chain.js";
 import {
   COMPILE,
   type Codec,
@@ -8,16 +8,16 @@ import {
   NO_PARENT,
   readWith,
   writeWith,
-} from "./engine/codec";
-import { checkRange, createCtx } from "./engine/ctx";
+} from "./engine/codec.js";
+import { checkRange, createCtx } from "./engine/ctx.js";
 import {
   type CClassField,
   type FieldOptions,
   type StructFieldType,
   unwrapFieldType,
-} from "./field";
-import { alignOf, CFieldType, type Endian } from "./field-type";
-import type { cImpl as CTypes } from "./impl";
+} from "./field.js";
+import { alignOf, CFieldType, type Endian } from "./field-type.js";
+import type { cImpl as CTypes } from "./impl.js";
 
 /** C-style union where multiple structs share the same memory location. */
 export class CUnion<

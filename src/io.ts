@@ -1,21 +1,21 @@
-import { type CArray, isCArray } from "./array";
+import { type CArray, isCArray } from "./array.js";
 import {
   type ClassCtor,
   getClassStruct,
   isClassCtor,
   isClassInstance,
-} from "./class";
-import { compileType, envFor } from "./engine/codec";
-import type { BytesLike } from "./engine/ctx";
-import { runRead, runWrite } from "./engine/run";
-import type { cImpl } from "./impl";
+} from "./class.js";
+import { compileType, envFor } from "./engine/codec.js";
+import type { BytesLike } from "./engine/ctx.js";
+import { runRead, runWrite } from "./engine/run.js";
+import type { cImpl } from "./impl.js";
 import {
   type ReadOptions,
   resolveRead,
   resolveWrite,
   type WriteOptions,
-} from "./options";
-import { isStruct } from "./struct";
+} from "./options.js";
+import { isStruct } from "./struct.js";
 
 export type Endian = cImpl.Endian;
 

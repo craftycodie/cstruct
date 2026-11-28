@@ -16,6 +16,14 @@
       "includes": ["src/**"],
       "linter": {
         "rules": {
+          "correctness": {
+            // Published ESM must use fully specified relative imports for
+            // Node.js ("./api.js", "./field-types/index.js").
+            "useImportExtensions": {
+              "level": "error",
+              "options": { "forceJsExtensions": true }
+            }
+          },
           "complexity": {
             "noBannedTypes": "off",
             "noExcessiveCognitiveComplexity": "off"

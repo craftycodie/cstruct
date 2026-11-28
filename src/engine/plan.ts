@@ -1,7 +1,7 @@
-import { withPath } from "../errors";
-import { isCPadding } from "../field-types/padding";
-import type { Layout } from "../layout";
-import { applyModifiers, defaultGetter } from "../modifiers";
+import { withPath } from "../errors.js";
+import { isCPadding } from "../field-types/padding.js";
+import type { Layout } from "../layout.js";
+import { applyModifiers, defaultGetter } from "../modifiers.js";
 import {
   type Codec,
   type CompileEnv,
@@ -10,14 +10,14 @@ import {
   envFor,
   expectObject,
   type Parent,
-} from "./codec";
+} from "./codec.js";
 import {
   generateReader,
   generateWriter,
   type StructReader,
   type StructWriter,
-} from "./codegen";
-import type { Ctx } from "./ctx";
+} from "./codegen.js";
+import type { Ctx } from "./ctx.js";
 
 /** Fixed-count array of one element codec. */
 export class ArrayCodec implements Codec<unknown[]> {

@@ -1,4 +1,4 @@
-import type { Codec } from "./engine/codec";
+import type { Codec } from "./engine/codec.js";
 
 /** A `.assert(check, message)` registered on a field. */
 export interface Assertion {

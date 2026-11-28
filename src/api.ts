@@ -1,9 +1,9 @@
-import { classImpl, fieldImpl } from "./class";
-import { setCodegen } from "./engine/codegen";
-import { enumField } from "./factories";
-import type { FieldType } from "./field";
-import { cImpl } from "./impl";
-import { offsetof, read, sizeof, write } from "./io";
+import { classImpl, fieldImpl } from "./class.js";
+import { setCodegen } from "./engine/codegen.js";
+import { enumField } from "./factories.js";
+import type { FieldType } from "./field.js";
+import { cImpl } from "./impl.js";
+import { offsetof, read, sizeof, write } from "./io.js";
 
 export interface ConfigureOptions {
   /**
@@ -38,9 +38,9 @@ export const c = Object.assign(cImpl, {
 export namespace c {
   export type FieldOptions = cImpl.FieldOptions;
   export type Endian = cImpl.Endian;
-  export type StructOptions = import("./options").StructOptions;
-  export type ReadOptions = import("./options").ReadOptions;
-  export type WriteOptions = import("./options").WriteOptions;
+  export type StructOptions = import("./options.js").StructOptions;
+  export type ReadOptions = import("./options.js").ReadOptions;
+  export type WriteOptions = import("./options.js").WriteOptions;
   export type StructFields = cImpl.StructFields;
   export type StructSchemaToTS<F extends StructFields> =
     cImpl.StructSchemaToTS<F>;
@@ -56,6 +56,6 @@ export namespace c {
   export type Struct<F extends StructFields = StructFields> = cImpl.Struct<F>;
   export type StructField = cImpl.StructField;
   export type UnionOf<
-    Arms extends readonly import("./unions").UnionArmInput[],
+    Arms extends readonly import("./unions.js").UnionArmInput[],
   > = cImpl.UnionOf<Arms>;
 }

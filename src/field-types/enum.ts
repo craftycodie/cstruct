@@ -5,11 +5,11 @@ import {
   NO_PARENT,
   readWith,
   writeWith,
-} from "../engine/codec";
-import type { FieldOptions } from "../field";
-import { CFieldType, type Endian } from "../field-type";
-import { CBigint } from "./bigint";
-import { type CNumeric, numericCodec } from "./numeric";
+} from "../engine/codec.js";
+import type { FieldOptions } from "../field.js";
+import { CFieldType, type Endian } from "../field-type.js";
+import { CBigint } from "./bigint.js";
+import { type CNumeric, numericCodec } from "./numeric.js";
 
 /** An object of named members: a TypeScript `enum` or an `as const` map. */
 export type EnumLike = Readonly<Record<string, string | number>>;

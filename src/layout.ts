@@ -1,12 +1,12 @@
-import { isCArray, unwrapArrayElement } from "./array";
+import { isCArray, unwrapArrayElement } from "./array.js";
 import {
   type FieldType,
   getFieldOptions,
   type StructFieldValue,
   unwrapFieldType,
-} from "./field";
-import { alignOf, type Endian } from "./field-type";
-import { createPadding } from "./field-types";
+} from "./field.js";
+import { alignOf, type Endian } from "./field-type.js";
+import { createPadding } from "./field-types/index.js";
 
 /** A field at a fixed byte offset inside its struct. */
 export interface LayoutField {

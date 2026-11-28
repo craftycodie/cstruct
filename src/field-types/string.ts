@@ -5,11 +5,11 @@ import {
   expected,
   readWith,
   writeWith,
-} from "../engine/codec";
-import { ctxBuffer } from "../engine/ctx";
-import { decodeBytes, encodeBytes } from "../engine/text";
-import type { FieldOptions } from "../field";
-import { CFieldType, type Endian } from "../field-type";
+} from "../engine/codec.js";
+import { ctxBuffer } from "../engine/ctx.js";
+import { decodeBytes, encodeBytes } from "../engine/text.js";
+import type { FieldOptions } from "../field.js";
+import { CFieldType, type Endian } from "../field-type.js";
 
 /**
  * Text encodings `c.string` accepts (Node's `Buffer` names). UTF-16 is not one:

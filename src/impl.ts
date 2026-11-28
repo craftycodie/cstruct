@@ -1,18 +1,18 @@
 // biome-ignore-all lint/performance/noNamespaceImport: cImpl wires struct and factory modules via export import
-import { type CArray, CArray as CArrayClass } from "./array";
-import { installChain } from "./chain";
-import { setStructFactory } from "./class";
-import * as fieldFactories from "./factories";
+import { type CArray, CArray as CArrayClass } from "./array.js";
+import { installChain } from "./chain.js";
+import { setStructFactory } from "./class.js";
+import * as fieldFactories from "./factories.js";
 import {
   CAnnotatedField,
   CClassField,
   CStructField,
   type FieldType,
   type FieldOptions as IFieldOptions,
-} from "./field";
-import { CFieldType, type Endian as EndianType } from "./field-type";
-import * as structCore from "./struct";
-import { CDiscriminatedUnion } from "./unions";
+} from "./field.js";
+import { CFieldType, type Endian as EndianType } from "./field-type.js";
+import * as structCore from "./struct.js";
+import { CDiscriminatedUnion } from "./unions.js";
 
 export namespace cImpl {
   export type FieldOptions = IFieldOptions;
@@ -27,7 +27,7 @@ export namespace cImpl {
   export type input<T> = structCore.input<T>;
   export type output<T> = structCore.output<T>;
   export type UnionOf<
-    Arms extends readonly import("./unions").UnionArmInput[],
+    Arms extends readonly import("./unions.js").UnionArmInput[],
   > = structCore.UnionOf<Arms>;
   export type StructField = structCore.StructField;
 

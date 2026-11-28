@@ -1,12 +1,12 @@
-import { isCArray } from "./array";
-import { compileType, envFor, NO_PARENT } from "./engine/codec";
-import { createCtx } from "./engine/ctx";
-import type { FieldType } from "./field";
-import { isCPadding } from "./field-types/padding";
-import type { Layout } from "./layout";
-import { CMatch } from "./match";
-import { defaultGetter } from "./modifiers";
-import { isCDiscriminatedUnion } from "./unions";
+import { isCArray } from "./array.js";
+import { compileType, envFor, NO_PARENT } from "./engine/codec.js";
+import { createCtx } from "./engine/ctx.js";
+import type { FieldType } from "./field.js";
+import { isCPadding } from "./field-types/padding.js";
+import type { Layout } from "./layout.js";
+import { CMatch } from "./match.js";
+import { defaultGetter } from "./modifiers.js";
+import { isCDiscriminatedUnion } from "./unions.js";
 
 function hasZero(type: unknown): type is { zero(): unknown } {
   return typeof (type as { zero?: unknown }).zero === "function";

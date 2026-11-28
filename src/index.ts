@@ -1,11 +1,11 @@
-export * from "./api";
-export type { CArray } from "./array";
-export { type ClassCtor, isClassCtor } from "./class";
+export * from "./api.js";
+export type { CArray } from "./array.js";
+export { type ClassCtor, isClassCtor } from "./class.js";
 export {
   CStructError,
   type CStructOperation,
   type CStructPathSegment,
-} from "./errors";
+} from "./errors.js";
 export {
   type CAnnotatedField,
   CClassField,
@@ -16,7 +16,7 @@ export {
   isCStructField,
   type StructFieldType,
   type StructFieldValue,
-} from "./field";
+} from "./field.js";
 export {
   CBigint,
   CBitfield,
@@ -34,22 +34,22 @@ export {
   type EnumLike,
   isCFieldType,
   type StringEncoding,
-} from "./field-types";
-export { time64_t } from "./field-types/time";
+} from "./field-types/index.js";
+export { time64_t } from "./field-types/time.js";
 export {
   CMatch,
   type MatchArm,
   type MatchArms,
   type MatchOptions,
-} from "./match";
-export type { OptionalInput } from "./modifiers";
-export type { CNullable } from "./nullable";
+} from "./match.js";
+export type { OptionalInput } from "./modifiers.js";
+export type { CNullable } from "./nullable.js";
 export type {
   Struct,
   StructFields,
   StructInput,
-} from "./struct";
-export type { CTransform } from "./transform";
+} from "./struct.js";
+export type { CTransform } from "./transform.js";
 export type {
   CDiscriminatedUnion,
   CUnion,
@@ -57,5 +57,5 @@ export type {
   UnionArmSchema,
   UnionArmType,
   UnionWhen,
-} from "./unions";
-export { FlattenIntersection, Tuple, UnionToIntersection } from "./utils";
+} from "./unions.js";
+export { FlattenIntersection, Tuple, UnionToIntersection } from "./utils.js";

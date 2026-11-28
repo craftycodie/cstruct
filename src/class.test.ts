@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { c } from "./index";
+import { c } from "./index.js";
 
 @c.class()
 class Header {

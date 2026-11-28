@@ -5,10 +5,10 @@ import {
   expected,
   readWith,
   writeWith,
-} from "../engine/codec";
-import { decodeUtf16, encodeUtf16 } from "../engine/text";
-import type { FieldOptions } from "../field";
-import { CFieldType, type Endian } from "../field-type";
+} from "../engine/codec.js";
+import { decodeUtf16, encodeUtf16 } from "../engine/text.js";
+import type { FieldOptions } from "../field.js";
+import { CFieldType, type Endian } from "../field-type.js";
 
 /** Fixed-length wchar_t array (UTF-16, 2 bytes per character). */
 export class CWString<
