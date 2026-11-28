@@ -44,7 +44,11 @@ export {
 } from "./match.js";
 export type { OptionalInput } from "./modifiers.js";
 export type { CNullable } from "./nullable.js";
+// input/output are exported so declaration files that inline chain methods
+// (.assert, .default, .nullable, .transform) can name them through the package.
 export type {
+  input,
+  output,
   Struct,
   StructFields,
   StructInput,

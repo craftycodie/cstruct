@@ -4,6 +4,7 @@
  * factory whose type names something the package root does not export fails.
  */
 import { c } from "@craftycodie/cstruct";
+import { hiddenByte } from "./hidden-field-type";
 
 @c.class()
 export class Point {
@@ -70,4 +71,12 @@ export const Everything = c.struct({
 
 export const Extended = Everything.pick("u8", "point").extend({
   more: c.u8().le(),
+});
+
+// hiddenByte() returns a field type its module does not export, so
+// declaration emit writes out its structure, chain methods included, and
+// those name c.input / c.output.
+export const Custom = c.struct({
+  one: hiddenByte(),
+  many: hiddenByte().array(2),
 });

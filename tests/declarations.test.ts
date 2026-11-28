@@ -56,9 +56,13 @@ function installPackage(): string[] {
 
 /**
  * Emit declarations for `fixture` as a consumer of the installed package.
- * Returns the errors and the module specifiers the `.d.ts` imports.
+ * `helpers` are copied next to it so it can import them.
+ * Returns the errors and the package specifiers the `.d.ts` imports.
  */
-function emitConsumer(fixture: string): {
+function emitConsumer(
+  fixture: string,
+  helpers: string[] = []
+): {
   errors: string[];
   imports: string[];
 } {
@@ -66,6 +70,12 @@ function emitConsumer(fixture: string): {
   mkdirSync(consumerDir, { recursive: true });
   const file = path.join(consumerDir, "index.ts");
   writeFileSync(file, ts.sys.readFile(path.join(root, fixture)) ?? "");
+  for (const helper of helpers) {
+    writeFileSync(
+      path.join(consumerDir, path.basename(helper)),
+      ts.sys.readFile(path.join(root, helper)) ?? ""
+    );
+  }
   let declarations = "";
   // No @types/node: the package's types must not need Node.
   const program = ts.createProgram([file], {
@@ -76,9 +86,9 @@ function emitConsumer(fixture: string): {
   const result = program.emit(undefined, (_name, text) => {
     declarations += text;
   });
-  const imports = [
-    ...declarations.matchAll(/(?:from |import\()"([^"]+)"/g),
-  ].map((match) => match[1] ?? "");
+  const imports = [...declarations.matchAll(/(?:from |import\()"([^"]+)"/g)]
+    .map((match) => match[1] ?? "")
+    .filter((specifier) => !specifier.startsWith("."));
   return {
     errors: messages([
       ...ts.getPreEmitDiagnostics(program),
@@ -92,7 +102,8 @@ describe("declaration emit", () => {
   it("lets a consumer export schemas built from every public factory", () => {
     expect(installPackage()).toEqual([]);
     const { errors, imports } = emitConsumer(
-      "tests/fixtures/public-declarations.ts"
+      "tests/fixtures/public-declarations.ts",
+      ["tests/fixtures/hidden-field-type.ts"]
     );
     // Types the package root does not export fail here (TS2742, TS4023)
     // or are imported by a path into the package's files; Node types such
