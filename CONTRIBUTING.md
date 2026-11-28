@@ -21,8 +21,8 @@ Use Node.js 22 (same as CI).
 | `npm run fix` | Auto-fix lint and format issues |
 | `npm run typecheck` | Type-check without emitting |
 | `npm run build` | Build ESM and CJS outputs |
-| `npm run lint:package` | Check the packed package with publint and attw (builds first) |
-| `npm run validate` | Run check, test, typecheck, package lint, and docs build |
+| `npm run lint:package` | Check the built package with publint and attw (run `npm run build` first) |
+| `npm run validate` | Run check, test, typecheck, build, package lint, and docs build |
 
 Before opening a pull request, run `npm run validate` locally.
 
